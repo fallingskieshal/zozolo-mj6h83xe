@@ -1,0 +1,49 @@
+body {
+	--theme-palette-background-dark-values: env(-opera-background-color-h)
+		env(-opera-background-color-s) env(-opera-background-color-l);
+	--theme-palette-background-dark-values-rgb: env(-opera-background-color-r)
+		env(-opera-background-color-g) env(-opera-background-color-b);
+	--theme-palette-background-dark: hsl(
+		env(-opera-background-color-h) env(-opera-background-color-s)
+			env(-opera-background-color-l)
+	);
+	background-color: hsl(var(--theme-palette-background-dark-values));
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+	font-size: 90%;
+}
+
+.card {
+	background-color: color-mix(
+		in srgb,
+		rgb(255 255 255) 50%,
+		hsl(var(--theme-palette-background-dark-values))
+	);
+	border: 1px solid rgb(0 0 0 / 0.1);
+	border-radius: 5px;
+}
+
+@media (prefers-color-scheme: dark) {
+	body {
+		color: white;
+	}
+	.card {
+		background-color: color-mix(
+			in srgb,
+			rgb(255 255 255) 10%,
+			rgb(
+				env(-opera-background-color-r) env(-opera-background-color-g)
+					env(-opera-background-color-b)
+			)
+		);
+		border: 1px solid rgb(255 255 255 / 0.1);
+	}
+}
+
+#nprogress .bar {
+	background: #5021ff !important;
+}
+
+#nprogress .spinner .spinner-icon {
+	border-top-color: #5021ff !important;
+	border-left-color: #5021ff !important;
+}
